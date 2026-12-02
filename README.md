@@ -33,17 +33,17 @@ docker pull ghcr.io/imkarag/hfpef-preprocessing-inference:1.0
 
 Linux / macOS
 ```bash
-docker run --rm -v "$(pwd)/your_data:/01_data" -v "$(pwd)/configs:/02_code/configs" -v "$(pwd)/output:/03_output" ghcr.io/yourusername/hfpef_ecg:1.0.0
+docker run --rm -v "$(pwd)/your_data:/01_data" -v "$(pwd)/configs:/02_code/configs" -v "$(pwd)/output:/03_output" ghcr.io/imkarag/hfpef_ecg:1.0.0
 ```
 
 Windows (Command Prompt)
 ```bash
-docker run --rm -v "path\your_data:/01_data" -v "path\configs:/02_code/configs" -v "path\output:/03_output" ghcr.io/yourusername/hfpef_ecg:1.0.0
+docker run --rm -v "%cd%\your_data:/01_data" -v "%cd%\configs:/02_code/configs" -v "%cd%\output:/03_output" ghcr.io/imkarag/hfpef_ecg:1.0.0
 ```
 
 Windows (PowerShell)
 ```bash
-docker run --rm -v "${PWD}\your_data:/01_data" -v "${PWD}\configs:/02_code/configs" -v "${PWD}\output:/03_output" ghcr.io/yourusername/hfpef_ecg:1.0.0
+docker run --rm -v "${PWD}\your_data:/01_data" -v "${PWD}\configs:/02_code/configs" -v "${PWD}\output:/03_output" ghcr.io/imkarag/hfpef_ecg:1.0.0
 ```
 To test with the example data included in the image, leave out the `your_data` part.
 
