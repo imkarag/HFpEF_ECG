@@ -1,0 +1,18 @@
+input_dir: /01_data/heart_failure_patients
+output_denoised: /03_output/hf_preprocessing_outputs/denoised_ecg
+output_dir: /03_output/hf_preprocessing_outputs
+samp_freq: 1000 
+lead_indices: [0,1,2]
+leads : ['VX','VY','VZ']
+trim_seconds: [10.0,10.0]
+adaptive_trim_flag: True
+adaptive_probe_sec: 60.0
+adaptive_max_extra: 30.0
+wavelet_level: 3
+r_peaks_diff_threshold: 50
+min_r_peaks: 400
+segmentation: True
+segmentation_sec: 120
+segmentation_step: 10
+lead_HRV_extraction: VX
+

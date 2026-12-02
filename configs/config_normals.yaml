@@ -1,0 +1,17 @@
+input_dir: /01_data/normal_patients
+output_denoised: /03_output/normal_preprocessing_outputs/denoised_ecg
+output_dir: /03_output/normal_preprocessing_outputs
+samp_freq: 1000
+lead_indices: [12,13,14]
+leads : ['VX','VY','VZ']
+trim_seconds: [0,0]
+adaptive_trim_flag: False
+adaptive_probe_sec: null
+adaptive_max_extra: null
+wavelet_level : 3
+r_peaks_diff_threshold : 3
+min_r_peaks: 30
+segmentation: False
+segmentation_sec: null
+segmentation_step: null
+lead_HRV_extraction: VX
