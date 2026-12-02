@@ -29,26 +29,39 @@ The model is intendent as a potential screening tool to identify individuals who
 docker load -i hfpef-preprocessing-inference.tar
 ```
 
-### 2. Run the pipeline
+### 2. Run the pipeline 
+
+Linux / macOS
 ```bash
-docker run hfpef-preprocessing-inference
+docker run --rm -v "$(pwd)/your_data:/01_data" -v "$(pwd)/configs:/02_code/configs" -v "$(pwd)/output:/03_output" hfpef-preprocessing-inference
 ```
+
+Windows (Command Prompt)
+```bash
+docker run --rm -v "%cd%\your_data:/01_data" -v "%cd%\configs:/02_code/configs" -v "%cd%\output:/03_output" hfpef-preprocessing-inference
+```
+
+Windows (PowerShell)
+```bash
+docker run --rm -v "${PWD}\your_data:/01_data" -v "${PWD}\configs:/02_code/configs" -v "${PWD}\output:/03_output" hfpef-preprocessing-inference
+```
+To test with the example data included in the image, leave out the `your_data` part.
 
 ### 3. View results
 
-Results will be saved inside the container at `/03_output/`
-
-To save results to your computer:
-```bash
-docker run -v %cd%/python:/02_code/python -v %cd%/output:/03_output hfpef-preprocessing-inference
-```
-Results will appear in the `output/` folder (.json file).
+Results appear in the `output/` folder on your computer (see the Output section below).
 
 ## Configuration
 
 The pipeline uses two configuration files:
 - `config_hf.yaml` - Settings for heart failure patients preprocessing
 - `config_normals.yaml` - Settings for normal subjects preprocessing
+
+The configuration files are in the `configs/` folder of this repository. Edit
+them to change the preprocessing settings, then run the command above with the
+`configs` mount. Both files, `config_hf.yaml` and `config_normals.yaml`, must be
+in the folder with these exact names. Do not change `input_dir`,
+`output_denoised` or `output_dir`.
 
 ### Config parameters:
 
@@ -95,9 +108,14 @@ The pipeline uses two configuration files:
 ### Data structure:
 ```
 /01_data/
-├── heart_failure_patients/  (MUSIC database)
-└── normal_patients/         (PTBDB database)
+├── heart_failure_patients/
+├── normal_patients/
+└── LVEF_info.csv
 ```
+`heart_failure_patients/` and `normal_patients` must be both present; otherwise the docker will not run successfully.
+`LVEF_info.csv` needs the columns `patient_id` and `label`, where `label` is the ejection fraction in percent (50 or above = HFpEF, below 50 = HFrEF).
+- List **only the heart failure patients**. Patients in `normal_patients/` are labeled "normal" automatically and do not need an entry.
+- Heart failure patients missing from this file are left out of the results.
 
 ## Output
 
@@ -109,22 +127,7 @@ The pipeline produces:
 Output location: `/03_output/`
 
 ## Dependencies
-
-Main Python packages:
-- pyyaml
-- antropy==0.1.9
-- joblib==1.5.3
-- kneed==0.8.5
-- matplotlib==3.10.0
-- numpy==2.0.2
-- pandas==2.2.2
-- PyWavelets==1.9.0
-- scikit-learn==1.6.1
-- scipy==1.13.1
-- seaborn==0.13.2
-- tqdm==4.67.1
-- wfdb==4.1.2
-- imbalanced-learn==0.14.1
+All dependencies are included in the image.
 
 ## Model documentation
 
