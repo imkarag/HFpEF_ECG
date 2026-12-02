@@ -137,7 +137,7 @@ is generated from the model description file and lives in this repo, so it is ve
 model and archived with each release.
 
 - **AI Card:** [`ai-model/model-description.html`](ai-model/model-description.html)
-- **AIMe registry:** <add the registry link once the record is submitted.>
+- **AIMe registry:** [`https://aime-registry.org/report/jCp3sv`](https://aime-registry.org/report/jCp3sv)
 
 ## Maintainer
 
