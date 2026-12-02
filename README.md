@@ -12,7 +12,7 @@ The model is intendent as a potential screening tool to identify individuals who
 
 ## Status
 
-`experimental`  <!-- one of: experimental | prototype | stable | archived -->
+`stable`  <!-- one of: experimental | prototype | stable | archived -->
 
 ## Inputs / outputs
 
