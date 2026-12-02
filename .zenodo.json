@@ -10,13 +10,16 @@
       "name": "Karagiannis, Ioannis-Marios",
       "orcid": "<ORCID iD, or delete this line - optional>",
       "affiliation": "Aristotle University of Thessaloniki"
-    },
+    }
+  ],
+  "contributors": [
     {
       "name": "Chouvarda, Ioanna",
       "orcid": "<ORCID iD, or delete this line - optional>",
-      "affiliation": "Aristotle University of Thessaloniki"
+      "affiliation": "Aristotle University of Thessaloniki",
+      "type": "Supervisor"
     }
-  ],
+  ], 
   "keywords": ["CVDLINK", "cardiovascular", "machine learning","VCG","ECG","heart failure","left ventricular ejection fraction","sinus rhythm"],
   "grants": [
     { "id": "10.13039/501100000780::101137278" }
