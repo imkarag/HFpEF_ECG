@@ -1,5 +1,4 @@
 # <HFpEF ECG model>
-
 ## What it is
 
 A VCG-based machine learning model for Heart Failure classification in subjects with Sinus rhythm.
