@@ -1,9 +1,5 @@
 # <HFpEF ECG model>
 
-> Created from the CVDLINK **model-template**. Fill in the placeholders below, then work
-> through [PUBLISHING.md](PUBLISHING.md) to release this model to Zenodo → OpenAIRE → EOSC.
-> Delete this note once everything is published (PUBLISHING.md stage 8).
-
 ## What it is
 
 A VCG-based machine learning model for Heart Failure classification in subjects with Sinus rhythm.
