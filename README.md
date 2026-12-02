@@ -108,33 +108,6 @@ The pipeline produces:
 
 Output location: `/03_output/`
 
-## Project Structure
-```
-preprocessing-inference/
-├── python/
-│   ├── setup.py
-│   └── signal_tools/
-│       ├── preprocessing_code.py
-│       ├── inference_code.py
-│       ├── ecg_denoising.py
-│       ├── r_detection.py
-│       ├── outlier_detection.py
-│       ├── best_window_selection.py
-│       ├── standardize.py
-│       ├── wavelet_visualize.py
-│       ├── wavelet_extraction.py
-│       └── __init__.py
-├── configs/
-│   ├── config_hf.yaml
-│   └── config_normals.yaml
-├── models/
-│   ├── normalvsHFpEF_model.joblib
-│   ├── normalvsHFrEF_model.joblib
-│   └── HFrEFvsHFpEF_model.joblib
-├── Dockerfile
-└── requirements.txt
-```
-
 ## Dependencies
 
 Main Python packages:
