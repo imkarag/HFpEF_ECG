@@ -29,7 +29,7 @@ except ImportError:
     sys.exit("Missing deps. Run:  pip install -r requirements.txt")
 
 SCRIPT_DIR = Path(__file__).parent
-AI_MODEL_DIR = SCRIPT_DIR.parent.parent
+AI_MODEL_DIR = SCRIPT_DIR
 SCHEMA = AI_MODEL_DIR / "model-description.schema.json"
 DEFAULT_INPUT = AI_MODEL_DIR / "model-description.yaml"
 CONTEXT_FILE = AI_MODEL_DIR / "ai-card.context.jsonld"
@@ -470,7 +470,7 @@ def render_html(data):
 # Driver
 # ----------------------------------------------------------------------------
 def process(path):
-    data = yaml.safe_load(Path(path).read_text())
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     errors = validate(data)
     name = Path(path).stem
     if errors:
@@ -484,7 +484,7 @@ def process(path):
     meta.setdefault("card_date", date.today().isoformat())
     meta.setdefault("spec_url", f"{name}.jsonld")
     out_dir = Path(path).parent
-    (out_dir / f"{name}.html").write_text(render_html(data))
+    (out_dir / f"{name}.html").write_text(render_html(data), encoding="utf-8")
     (out_dir / f"{name}.jsonld").write_text(json.dumps(card_jsonld(data), indent=2))
     active = [k for k, _, _, _ in MODULE_RENDERERS if k in data]
     print(f"✓ {name}: valid · type={data['identity']['model_type']} · modules=[{', '.join(active)}] -> {name}.html")
