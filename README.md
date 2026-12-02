@@ -42,8 +42,116 @@ To save results to your computer:
 ```bash
 docker run -v %cd%/python:/02_code/python -v %cd%/output:/03_output hfpef-preprocessing-inference
 ```
-
 Results will appear in the `output/` folder (.json file).
+
+## Configuration
+
+The pipeline uses two configuration files:
+- `config_hf.yaml` - Settings for heart failure patients preprocessing
+- `config_normals.yaml` - Settings for normal subjects preprocessing
+
+### Config parameters:
+
+- `input_dir`: Path to input data directory
+- `output_denoised` : Output directory for denoised signals
+- `output_dir` : Output directory for preprocessed data and dataset
+
+- `samp_freq`: Sampling frequency
+
+- `lead_indices`:lead indices to read from wfdb file e.g. [0,1,2,...].If you want them all it can be None
+
+- `leads`:Names of leads to process
+
+- `trim_seconds`: Trim seconds from the beginning and end of the signal
+
+- `adaptive_trim_flag`: Adaptive trimming flag
+
+- `adaptive_sec_probe`: Adaptive trimming probe seconds
+
+- `adaptive_trim_sec_max`: Maximum adaptive trimming seconds
+
+- `wavelet_level`: Wavelet decomposition level
+
+- `r_peaks_diff_threshold`: R peak difference threshold between leads
+
+- `min_r_peaks`: Threshold for minimum beats for a lead
+
+- `segmentation`: Segmentation flag
+
+- `segmentation_sec`: Segmentation window length in seconds
+
+- `segmentation_step`: Segmentation window moving step
+
+- `lead_HRV_extraction`: Lead to extract HRV features
+
+- `versbose`: Print diagnostic messages or not, default=False
+
+## Input Data
+
+### Required file formats:
+- `.hea` files (WFDB header files)
+- `.dat` files (WFDB signal files)
+
+### Data structure:
+```
+/01_data/
+├── heart_failure_patients/  (MUSIC database)
+└── normal_patients/         (PTBDB database)
+```
+
+## Output
+
+The pipeline produces:
+- Preprocessed features (.csv)
+- Classification results for every patient (probability for each class)
+- Classification results for all patients (accuracy per class, overall accuracy, roc auc, precision, recall, f1-score)
+
+Output location: `/03_output/`
+
+## Project Structure
+```
+preprocessing-inference/
+├── python/
+│   ├── setup.py
+│   └── signal_tools/
+│       ├── preprocessing_code.py
+│       ├── inference_code.py
+│       ├── ecg_denoising.py
+│       ├── r_detection.py
+│       ├── outlier_detection.py
+│       ├── best_window_selection.py
+│       ├── standardize.py
+│       ├── wavelet_visualize.py
+│       ├── wavelet_extraction.py
+│       └── __init__.py
+├── configs/
+│   ├── config_hf.yaml
+│   └── config_normals.yaml
+├── models/
+│   ├── normalvsHFpEF_model.joblib
+│   ├── normalvsHFrEF_model.joblib
+│   └── HFrEFvsHFpEF_model.joblib
+├── Dockerfile
+└── requirements.txt
+```
+
+## Dependencies
+
+Main Python packages:
+- pyyaml
+- antropy==0.1.9
+- joblib==1.5.3
+- kneed==0.8.5
+- matplotlib==3.10.0
+- numpy==2.0.2
+- pandas==2.2.2
+- PyWavelets==1.9.0
+- scikit-learn==1.6.1
+- scipy==1.13.1
+- seaborn==0.13.2
+- tqdm==4.67.1
+- wfdb==4.1.2
+- imbalanced-learn==0.14.1
 
 ## Model documentation
 
