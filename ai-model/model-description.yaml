@@ -1,0 +1,361 @@
+# yaml-language-server: $schema=model-description.schema.json
+#
+# BLANK model description — fill it in once; the AI Card and the AIMe entry are both
+# projections of this file. Validated live against model-description.schema.json.
+#
+# ▸ Put the cursor after a field's colon and press Ctrl+Space for a dropdown of allowed
+#   values. Hover any field name for its description and rules. Allowed values for enum
+#   fields are also listed in the comment just above the field.
+# ▸ A few CVDLINK defaults are pre-filled (card_language, card_publisher, domain, one keyword).
+# ▸ Required-but-empty fields show a validation squiggle until you fill them — that is the
+#   checklist. `#` lines are hints, not data.
+# ▸ The `task`, `deployment` and `governance` blocks near the bottom ship commented out.
+#   If your model needs one, validation says so by name — uncomment that block.
+
+card_metadata:
+  card_version: "1.0.0"
+  card_language: en                 # fixed: English
+  card_publisher: "CVDLINK Consortium"
+
+identity:
+  system_name: "HFpEF ECG Classifier"
+  short_title: "HFpEF ECG"
+  # 16–512 characters
+  short_description: >-
+    A VCG-based machine learning model for Heart Failure classification in subjects
+    with Sinus rhythm. This model performs multitask classification of normals vs HF subjects
+    – HFpEF (EF ≥ 50%) and HFrEF (EF < 50%) – by combining 3 binary classifiers 
+    (normal vs. HFpEF, normal vs. HFrEF and HFrEF vs. HFpEF). It is intendent as a potential screening 
+    tool to identify individuals who may benefit from further echocardiographic and biomarker-based 
+    evaluation, rather than a standalone diagnostic test.
+  version: "1.0.0"
+  # software / safety_component / embedded_system
+  modality: software
+  # classification / regression / segmentation / detection / retrieval / representation / discovery / generation / other
+  model_type: classification
+  # model_type_other: ""            # required only if model_type = other (free-text category)
+  # standalone_system / reusable_component / pipeline_stage / research_tool
+  artifact_role: standalone_system
+  ai_techniques:
+    - "ECG signal processing"
+    - "Wavelet analysis"
+    - "Machine learning"
+    - "Support Vector Machine"
+    - "SMOTE"
+    - "Kruskal-Wallis test"
+    - "Pearson Correlation"
+    - "RENT"
+  # 4–10 tags
+  keywords:
+    - cardiology
+    - ecg
+    - vcg
+    - heart failure
+    - left ventricular ejection fraction
+    - sinus rhythm
+    - continuous wavelet transform
+    - machine learning 
+
+provenance:
+  providers:
+    - "CVDLINK Consortium"
+  developers:
+     - "Ioannis Marios Karagiannis"
+  contacts:
+    - name: "Ioannis Marios Karagiannis, Ioanna Chouvarda"
+      institution: "Aristotle University of Thessaloniki"
+      email: "ikaragij@auth.gr, ioannach@auth.gr"
+      #orcid: ""
+  funding: "EU Horizon Europe – CVDLINK (GA 101137278)"
+  paper_url: "https://doi.org/10.3390/jpm16090480"
+
+intended:
+  domain: "Cardiology"              # editable
+  purpose: "Identify individuals who may benefit from further echocardiographic and biomarker-based heart failure evaluation"
+  capability: "Supervised classification of VCG waveforms based on continuous waveform analysis features of the QRS and ST-T segments"
+  out_of_scope_uses:
+    - "Not intended for use outside of Heart Failure classification from VCG data in subjects with Sinus rhythm"
+    - "Not validated for populations substantially different from the two public training databases used"
+  surrogate_marker:
+    predicts: false
+    # details: ""                   # required if predicts = true
+
+io:
+  input_description: "VCG signals in WFDB format (.dat/.hea) with sampling frequency of 500Hz or above (model was trained on 1000Hz recordings)"
+  # What it returns — and, if anything downstream consumes it, what is extracted from it.
+  output_description: "JSON object describing the probability of the patient belonging to each class"
+
+components:
+  - { name: "HFpEF ECG",  type: model, version: "1.0.0", documentation_link: "https://github.com/imkarag/HFpEF_ECG/" }
+  - { name: "MUSIC (Sudden Cardiac Death in Chronic Heart Failure)",  type: dataset, version: "1.0.1", documentation_link: "https://physionet.org/content/music-sudden-cardiac-death/1.0.1/" }
+  - { name: "PTB Diagnostic ECG Database (PTBDB)",  type: dataset, version: "1.0.0", documentation_link: "https://physionet.org/content/ptbdb/1.0.0/" }
+
+data:
+  datasets:
+    - name: "MUSIC (Sudden Cardiac Death in Chronic Heart Failure)"
+      description: "Chronic heart failure patients with baseline VCG and Holter recordings"
+      # Who is in the data: pathology distribution, inclusion/exclusion criteria,
+      # demographics, number of sites. Say what is absent as well as present.
+      cohort: >-
+        The MUSIC database contains 936 Holter ECGs and 687 high-resolution, resting-state VCG recordings
+        sampled at 1000 Hz with a duration of up to 20 min (mean±std), along with demographic, clinical
+        and echocardiography data (EF) from ambulatory patients with chronic heart failure (CHF). 
+        From the MUSIC database, 687 high-resolution VCGs were included at first, then filtered to exclude patients
+        with ventricular tachycardia (VT), atrial fibrillation (AF), atrial flutter, bradycardia, prior implantable devices,
+        pacemakers, and paroxysmal supraventricular tachyarrhythmia, resulting in 197 recordings (197 subjects) that were
+        dominated by sinus rhythm (SR). Distribution of samples among HF subtypes was HFrEF = 147, HFpEF = 50.
+      # real / simulated / synthetic / proxy
+      origin: real
+      # simulated_how: ""           # required if origin = simulated
+      ethics_approval: false          # required if origin = real
+      # public / on_request / restricted / none
+      availability: public
+      location_or_request: "https://physionet.org/content/music-sudden-cardiac-death/1.0.1/"
+      used_for_training: true
+      bias_checked: true
+      bias_details: |
+        - Age and sex (HFpEF 59.78 ± 12.69 years, 64% male; HFrEF 60.33 ± 11.70 years, 76% male)
+        - Class imbalance (HFpEF 50 vs. HFrEF 147) handled with SMOTE on training set
+      n_samples: "197"
+      n_features: "Features were not part of the dataset; they were extracted (193 in total) and then the most important ones were selected"
+      preprocessing:
+         - "Edge trimming"
+         - "Detrend and high-pass filtering"
+         - "Clipping"
+         - "Notch filtering"
+         - "Wavelet filter"
+         - "Bandpass filter"
+         - "R detection"
+         - "Outlier detection"
+         - "Best window selection (120s)"
+         - "Standardization"
+      personal_data: false
+      # personal_data_category: "Health data"
+      # dpia_conducted:
+      # non_personal_data:
+      anonymised: true
+      licenced: true
+    - name: "PTB Diagnostic ECG Database (PTBDB)"
+      description: "A collection of 549 15-lead ECG records from 290 healthy and cardiac-disease subjects"
+      # Who is in the data: pathology distribution, inclusion/exclusion criteria,
+      # demographics, number of sites. Say what is absent as well as present.
+      cohort: >- 
+        The PTB database is a collection of 549 high-resolution records (1000 Hz) from 290 subjects
+        with different pathological conditions (some subjects have more than one recording). Each record contains 12-lead ECG, 
+        together with VCG leads in resting state, with a duration of 120 s. From the PTB database, only healthy controls were included, 
+        resulting in 80 records (52 subjects); these subjects are hereafter referred to as the normal class.
+      # real / simulated / synthetic / proxy
+      origin: real
+      # simulated_how: ""           # required if origin = simulated
+      # ethics_approval:            # required if origin = real
+      # public / on_request / restricted / none
+      availability: public
+      location_or_request: "https://physionet.org/content/ptbdb/1.0.0/"
+      used_for_training: true
+      bias_checked: true
+      bias_details: |
+        - Age and sex (age 40.19 ± 14.08, 75% male)
+        - Healthy class comes only from PTBDB
+        - Batch-effect analysis between PTBDB healthy vs. PTBDB HF and MUSIC HF           
+      n_samples: "80"
+      n_features: "Features were not part of the dataset; they were extracted (193 in total) and then the most important ones were selected"
+      preprocessing:
+        - "Detrend and high-pass filtering"
+        - "Clipping"
+        - "Notch filtering"
+        - "Wavelet filter"
+        - "Bandpass filter"
+        - "R detection"
+        - "Outlier detection"
+        - "Standardization"
+      personal_data: false
+      # personal_data_category: "Health data"
+      # dpia_conducted:
+      # non_personal_data:
+      anonymised: true
+      licenced: true
+
+metrics:
+  - { name: "Accuracy", value: 0.923, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "Precision", value: 0.926, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "Recall", value: 0.880, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "Specificity", value: 0.951, range: "0-1",dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "F1", value: 0.897, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "AUROC", value: 0.983, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "Balanced accuracy", value: 0.915, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+  - { name: "MCC", value: 0.843, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF", higher_is_better: true }
+
+  - { name: "Accuracy", value: 0.937, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "Precision", value: 0.971, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "Recall", value: 0.932, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "Specificity", value: 0.945, range: "0-1",dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "F1", value: 0.950, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "AUROC", value: 0.983, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "Balanced accuracy", value: 0.939, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+  - { name: "MCC", value: 0.867, range: "0-1", dataset: "MUSIC, PTBDB", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF", higher_is_better: true }
+
+  - { name: "Accuracy", value: 0.669, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Precision", value: 0.418, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Recall", value: 0.749, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Specificity", value: 0.643, range: "0-1",dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "F1", value: 0.533, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "AUROC", value: 0.766, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Balanced accuracy", value: 0.696, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "MCC", value: 0.345, range: "0-1", dataset: "MUSIC", split: cross_validation, split_detail: "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF", higher_is_better: true }
+
+  - { name: "Precision (normal)", value: 0.84, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Recall (normal)", value: 0.88, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "F1 (normal)", value: 0.86, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "AUROC (normal)", value: 0.99, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+
+  - { name: "Precision (HFrEF)", value: 0.85, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Recall (HFrEF)", value: 0.76, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "F1 (HFrEF)", value: 0.80, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "AUROC (HFrEF)", value: 0.87, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+
+  - { name: "Precision (HFpEF)", value: 0.47, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average on 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "Recall (HFpEF)", value: 0.60, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average on 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "F1 (HFpEF)", value: 0.53, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average on 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+  - { name: "AUROC (HFpEF)", value: 0.79, range: "0-1", dataset: "MUSIC, PTBDB", split: held_out, split_detail: "average on 3 held out sets, normal vs. HFrEF vs. HFpEF", higher_is_better: true }
+
+
+limitations:
+  known_limitations:
+    - "Small training set size: 197 patients from two open access databases were used for training. Generalizability to other populations may be limited."
+    - "Recording device variability: The data from the two databases were acquired from different vendors and clinical sites. Signals were standardized to mitigate variations but the unwanted effects may remain."
+    - "Heart rhythm sensitivity: VCG recordings should be dominated by sinus rhythm and patients with ventricular tachycardia (VT), atrial fibrillation (AF), atrial flutter, bradycardia, prior implantable devices, pacemakers, and paroxysmal supraventricular tachyarrhythmia should be excluded."
+    - "Input format sensitivity: Data should be strictly in compliance with WFDB format and frequency should be at 500Hz or higher."
+    - "External validation: The model was validated only internally not in an external and independent dataset yet"
+  groups_with_lower_performance:
+     - "HFrEF vs. HFpEF"
+
+reproducibility:                    # REQUIRED
+  means_to_rerun:
+    provided: true
+    methods: ["Dockerfile", "README"]
+    #   - ""
+  source_code:
+    public: false
+    # url: ""
+    # scm_used:
+    # license: ""                   # entered once here; also used by governance
+  simulator_code:
+    public: false
+    # url: ""
+  preprocessing_code:
+    public: false
+    # url: ""
+  pretrained_model:
+    provided: true
+    url: ""
+  execution_environment:
+    # platforms:
+    #   - ""
+    computing_resources: "CPU for inference"
+
+method_detail:                      # REQUIRED
+  # default / tuning / doesnt_apply
+  hyperparameters: tuning
+  overfitting:
+    measures_taken: true
+    methods: ["Nested CV and 100 random splits for feature selection and binary classification","StratifiedKFoldCV","Events-per-variable"]
+    #   - ""
+    details: |
+      - Nested CV and 100 random splits for feature selection and binary classification
+      - StratifiedKFoldCV
+      - Events-per-variable calculated at 12.5, 11.4 and 12.5 – normal vs. HFpEF, normal vs. HFrEF and HFrEF vs. HFpEF, respectively
+      - Lack of external validation
+  trigger_situations:
+    checked: true
+    details: |
+      - Age gap acknowledged, but not adjustment
+      - Between-database batch-effect tests (PERMANOVA p = 0.996 for PTB HF vs. MUSIC HF; database-origin AUROC 0.268)
+      - Only six PTB HF patients were available
+  randomized_steps:
+    checked: true
+    details: |
+      - 100 random train/test splits, with AUROC 0.983 and a 95% CI of 0.979–0.987 for Normal vs. HFpEF
+      - 100-iteration RENT feature selection with a 50% threshold, and shuffled folds
+      - Three random training/test sets for the final models showed high HFpEF variance (recall 0.60 ± 0.163), which the authors attribute to test sets of only 13 to 23 samples
+  baseline:
+    compared: false
+    # details: ""
+  state_of_the_art:
+    compared: true
+    details: >
+      Results were compared with publised figures from the literature. For normal vs. HFpEF this model showed AUROC
+      of 0.938 while published models report AUROC 0.79-0.89 (XGBoost on clinical/echo data, ECG-based CNN and ResNet). 
+      For normal vs. HFrEF this model showed AUROC of 0.983 while published ECG-based deep learning models report
+      0.844-0.93. For HFrEF vs. HFpEF this model showed AUROC of 0.766 while a published LightGBM model reports AUROC of 
+      0.9989 on MUSIC data and a Holter-based model reports AUROC >0.98 for classifying HFrEF vs. HFmrEF vs. HFpEF. 
+      Comparability is limited by differences in populations, signal modalities, rhythm inclusion criteria, EF/HF definitions and healthy-group origin.
+      Also this model is not validated externally like some of the compared studies.
+
+#── Gated: predictive model_type → `task` required (uncomment if predictive) ──
+task:
+  prediction_target: "Detection of normals and HF subtypes (HFrEF, HFpEF)"
+  evaluation_protocol: "Internal validation; accuracy, precision, recall, specificity, F1, AUROC, balanced accruracy, Matthews Correlation Coefficient "
+
+── Gated: artifact_role = standalone_system → `deployment` + `governance` required
+   (uncomment both blocks if standalone_system) ──
+deployment:
+  deployer: "Hospital cardiologist"
+  ai_subject: "Adult patients undergoing ECG"
+  # fully_autonomous / partial_automation / human_in_the_loop / human_on_the_loop / fully_human_controlled
+  automation_level: human_in_the_loop
+  human_oversight: "The system makes a suggestion but the doctor decides. Humans check AI explainations, humans can override AI decisions"
+  actors:
+    - role: "Cardiologist"
+      intended: true
+      active: true
+      informed: true
+      control: opt_out               # opt_in / opt_out / challenge / correct / reverse_ex_post / no_opt_out
+  risk_profile:
+    risks:
+      # health_and_safety / fundamental_rights / society / environment
+      - impact_area: health_and_safety
+        # likelihood, severity and residual_risk each use: low / medium / high / very_high
+        likelihood: low
+        severity: high
+        residual_risk: low
+        # mitigations:
+        #   - ""
+
+governance:
+  regulations:
+    - { name: "", jurisdiction: "", assessment_type: "" }
+  standards:
+    - { name: "", year: "", certifiable: false}
+  codes_of_conduct:
+    - ""
+
+# ── Optional ──
+# predetermined_changes:
+#   - { subject: "", frequency: "", impact_on_performance: , impact_on_risks: }
+
+# ── Optional: Privacy — federated / data-trace models ──
+# privacy:
+#   data_traces:
+#     possible:
+#     elaboration: ""
+#     techniques:
+#       - ""
+#   federated:
+#     is_federated:
+#     shared_data: ""
+#     # star_based / peer_to_peer / other
+#     communication:
+#     privacy_techniques:
+#       - ""
+#     # unpredictable / constant / sub_linear / linear / super_linear
+#     transmission_ratio:
+
+# ── Optional: Epistasis — genomics / multi-omics models ──
+# epistasis:
+#   multi_loci:
+#     has_measure:
+#     description: ""
+#     convertible_to_or_rr:
+#   biological_levels:
+#     multiple:
+#     elaboration: ""
