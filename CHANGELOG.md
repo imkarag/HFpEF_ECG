@@ -5,7 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each re
 version corresponds to a GitHub release that is archived to Zenodo.
 
 ## [Unreleased]
-
+## Changed
+- README.md:
+    - added zenodo DOI
+- model-description.yaml:
+    - added zenodo DOI as identifier  
 ## [1.0.0] - 2026-12-08
 ### Added
 - First shareable version of this project
