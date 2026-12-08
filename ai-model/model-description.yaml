@@ -16,6 +16,7 @@ card_metadata:
   card_version: "1.0.0"
   card_language: en                 # fixed: English
   card_publisher: "CVDLINK Consortium"
+  identifier: https://doi.org/10.5281/zenodo.24974414
 
 identity:
   system_name: "HFpEF ECG Classifier"
