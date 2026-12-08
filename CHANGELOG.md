@@ -6,7 +6,7 @@ version corresponds to a GitHub release that is archived to Zenodo.
 
 ## [Unreleased]
 
-## [1.0.1] 2026-12-08
+## [1.0.1] - 2026-12-08
 ### Changed
 - README.md:
     - added zenodo DOI
