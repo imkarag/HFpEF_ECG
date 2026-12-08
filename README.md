@@ -142,8 +142,4 @@ Ioanna Chouvarda, ioannach@auth.gr
 
 ## How to cite
 
-Once this repo is archived to Zenodo, add the DOI here (citation metadata lives in `.zenodo.json`).
-
-<!-- Optional: if the model is also listed on the AI4EOSC Marketplace
-     (see ai-model/AI4EOSC.md), add that link here too. -->
-- **Run it:** <AI4EOSC Marketplace link — delete this line if not listed>
+ https://doi.org/10.5281/zenodo.24974414
