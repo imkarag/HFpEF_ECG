@@ -6,6 +6,13 @@ version corresponds to a GitHub release that is archived to Zenodo.
 
 ## [Unreleased]
 
-## [0.1.0] - YYYY-MM-DD
+## [1.0.0] - 2026-12-08
 ### Added
-- First shareable version of this project.
+- First shareable version of this project
+- README.md:
+  - Short description of the model
+  - Instructions for running the docker image on your own data
+- AI Card (HTML and JSON-LD) generated from the model description
+- AIMe registry entry
+- Docker image `ghcr.io/imkarag/hfpef_ecg:1.0.0`
+- `config/` folder containing `config_hf.yaml, config_normals.yaml`
