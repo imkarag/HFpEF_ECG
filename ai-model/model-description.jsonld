@@ -1,0 +1,637 @@
+{
+  "@context": {
+    "@vocab": "https://cvdlink.github.io/ns/ai-card#",
+    "cvd": "https://cvdlink.github.io/ns/ai-card#",
+    "schema": "https://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "ai": "https://w3id.org/dpv/ai#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ai_techniques": "ai:hasTechnique",
+    "system_name": "schema:name",
+    "short_title": "schema:alternateName",
+    "short_description": "schema:description",
+    "version": "schema:softwareVersion",
+    "keywords": "schema:keywords",
+    "domain": "schema:applicationCategory",
+    "card_publisher": "dcterms:publisher",
+    "card_language": "dcterms:language",
+    "card_version": "schema:version",
+    "card_date": {
+      "@id": "dcterms:created",
+      "@type": "xsd:date"
+    },
+    "providers": "schema:provider",
+    "developers": "schema:author",
+    "contacts": "schema:contactPoint",
+    "name": "schema:name",
+    "institution": "schema:affiliation",
+    "email": "schema:email",
+    "orcid": "schema:identifier",
+    "funding": "schema:funding",
+    "paper_url": "schema:citation",
+    "datasets": "schema:dataset",
+    "description": "dcterms:description",
+    "documentation_link": "schema:documentation",
+    "location_or_request": "dcterms:accessRights",
+    "access_url": {
+      "@id": "dcat:accessURL",
+      "@type": "@id"
+    },
+    "code_license": "schema:license",
+    "purpose": "schema:applicationSubCategory"
+  },
+  "@id": "https://doi.org/10.5281/zenodo.24974414",
+  "@type": "cvd:AICard",
+  "card_metadata": {
+    "card_version": "1.0.0",
+    "card_language": "en",
+    "card_publisher": "CVDLINK Consortium",
+    "identifier": "https://doi.org/10.5281/zenodo.24974414",
+    "card_date": "2026-12-08",
+    "spec_url": "model-description.jsonld"
+  },
+  "identity": {
+    "system_name": "HFpEF ECG Classifier",
+    "short_title": "HFpEF ECG",
+    "short_description": "A VCG-based machine learning model for Heart Failure classification in subjects with Sinus rhythm. This model performs multitask classification of normals vs HF subjects \u2013 HFpEF (EF \u2265 50%) and HFrEF (EF < 50%) \u2013 by combining 3 binary classifiers  (normal vs. HFpEF, normal vs. HFrEF and HFrEF vs. HFpEF). It is intendent as a potential screening  tool to identify individuals who may benefit from further echocardiographic and biomarker-based  evaluation, rather than a standalone diagnostic test.",
+    "version": "1.0.0",
+    "modality": "software",
+    "model_type": "classification",
+    "artifact_role": "standalone_system",
+    "ai_techniques": [
+      "ECG signal processing",
+      "Wavelet analysis",
+      "Machine learning",
+      "Support Vector Machine",
+      "SMOTE",
+      "Kruskal-Wallis test",
+      "Pearson Correlation",
+      "RENT"
+    ],
+    "keywords": [
+      "cardiology",
+      "ecg",
+      "vcg",
+      "heart failure",
+      "left ventricular ejection fraction",
+      "sinus rhythm",
+      "continuous wavelet transform",
+      "machine learning"
+    ]
+  },
+  "provenance": {
+    "providers": [
+      "CVDLINK Consortium"
+    ],
+    "developers": [
+      "Ioannis Marios Karagiannis"
+    ],
+    "contacts": [
+      {
+        "name": "Ioannis Marios Karagiannis, Ioanna Chouvarda",
+        "institution": "Aristotle University of Thessaloniki",
+        "email": "ikaragij@auth.gr, ioannach@auth.gr",
+        "@type": "schema:Person"
+      }
+    ],
+    "funding": "EU Horizon Europe \u2013 CVDLINK (GA 101137278)",
+    "paper_url": {
+      "@id": "https://doi.org/10.3390/jpm16090480"
+    }
+  },
+  "intended": {
+    "domain": "Cardiology",
+    "purpose": "Identify individuals who may benefit from further echocardiographic and biomarker-based heart failure evaluation",
+    "capability": "Supervised classification of VCG waveforms based on continuous waveform analysis features of the QRS and ST-T segments",
+    "out_of_scope_uses": [
+      "Not intended for use outside of Heart Failure classification from VCG data in subjects with Sinus rhythm",
+      "Not validated for populations substantially different from the two public training databases used"
+    ],
+    "surrogate_marker": {
+      "predicts": false
+    }
+  },
+  "io": {
+    "input_description": "VCG signals in WFDB format (.dat/.hea) with sampling frequency of 500Hz or above (model was trained on 1000Hz recordings)",
+    "output_description": "JSON object describing the probability of the patient belonging to each class"
+  },
+  "components": [
+    {
+      "name": "HFpEF ECG",
+      "type": "model",
+      "version": "1.0.0",
+      "documentation_link": {
+        "@id": "https://github.com/imkarag/HFpEF_ECG/"
+      },
+      "@type": "cvd:Component"
+    },
+    {
+      "name": "MUSIC (Sudden Cardiac Death in Chronic Heart Failure)",
+      "type": "dataset",
+      "version": "1.0.1",
+      "documentation_link": {
+        "@id": "https://physionet.org/content/music-sudden-cardiac-death/1.0.1/"
+      },
+      "@type": "cvd:Component"
+    },
+    {
+      "name": "PTB Diagnostic ECG Database (PTBDB)",
+      "type": "dataset",
+      "version": "1.0.0",
+      "documentation_link": {
+        "@id": "https://physionet.org/content/ptbdb/1.0.0/"
+      },
+      "@type": "cvd:Component"
+    }
+  ],
+  "data": {
+    "datasets": [
+      {
+        "name": "MUSIC (Sudden Cardiac Death in Chronic Heart Failure)",
+        "description": "Chronic heart failure patients with baseline VCG and Holter recordings",
+        "cohort": "The MUSIC database contains 936 Holter ECGs and 687 high-resolution, resting-state VCG recordings sampled at 1000 Hz with a duration of up to 20 min (mean\u00b1std), along with demographic, clinical and echocardiography data (EF) from ambulatory patients with chronic heart failure (CHF).  From the MUSIC database, 687 high-resolution VCGs were included at first, then filtered to exclude patients with ventricular tachycardia (VT), atrial fibrillation (AF), atrial flutter, bradycardia, prior implantable devices, pacemakers, and paroxysmal supraventricular tachyarrhythmia, resulting in 197 recordings (197 subjects) that were dominated by sinus rhythm (SR). Distribution of samples among HF subtypes was HFrEF = 147, HFpEF = 50.",
+        "origin": "real",
+        "ethics_approval": false,
+        "availability": "public",
+        "used_for_training": true,
+        "bias_checked": true,
+        "bias_details": "- Age and sex (HFpEF 59.78 \u00b1 12.69 years, 64% male; HFrEF 60.33 \u00b1 11.70 years, 76% male)\n- Class imbalance (HFpEF 50 vs. HFrEF 147) handled with SMOTE on training set\n",
+        "n_samples": 197,
+        "n_features": "Features were not part of the dataset; they were extracted (193 in total) and then the most important ones were selected",
+        "preprocessing": [
+          "Edge trimming",
+          "Detrend and high-pass filtering",
+          "Clipping",
+          "Notch filtering",
+          "Wavelet filter",
+          "Bandpass filter",
+          "R detection",
+          "Outlier detection",
+          "Best window selection (120s)",
+          "Standardization"
+        ],
+        "personal_data": false,
+        "anonymised": true,
+        "licenced": true,
+        "@type": [
+          "dcat:Dataset",
+          "ai:TrainingData"
+        ],
+        "access_url": "https://physionet.org/content/music-sudden-cardiac-death/1.0.1/"
+      },
+      {
+        "name": "PTB Diagnostic ECG Database (PTBDB)",
+        "description": "A collection of 549 15-lead ECG records from 290 healthy and cardiac-disease subjects",
+        "cohort": "The PTB database is a collection of 549 high-resolution records (1000 Hz) from 290 subjects with different pathological conditions (some subjects have more than one recording). Each record contains 12-lead ECG,  together with VCG leads in resting state, with a duration of 120 s. From the PTB database, only healthy controls were included,  resulting in 80 records (52 subjects); these subjects are hereafter referred to as the normal class.",
+        "origin": "real",
+        "availability": "public",
+        "used_for_training": true,
+        "bias_checked": true,
+        "bias_details": "- Age and sex (age 40.19 \u00b1 14.08, 75% male)\n- Healthy class comes only from PTBDB\n- Batch-effect analysis between PTBDB healthy vs. PTBDB HF and MUSIC HF           \n",
+        "n_samples": 80,
+        "n_features": "Features were not part of the dataset; they were extracted (193 in total) and then the most important ones were selected",
+        "preprocessing": [
+          "Detrend and high-pass filtering",
+          "Clipping",
+          "Notch filtering",
+          "Wavelet filter",
+          "Bandpass filter",
+          "R detection",
+          "Outlier detection",
+          "Standardization"
+        ],
+        "personal_data": false,
+        "anonymised": true,
+        "licenced": true,
+        "@type": [
+          "dcat:Dataset",
+          "ai:TrainingData"
+        ],
+        "access_url": "https://physionet.org/content/ptbdb/1.0.0/"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "name": "Accuracy",
+      "value": 0.923,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision",
+      "value": 0.926,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall",
+      "value": 0.88,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Specificity",
+      "value": 0.951,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1",
+      "value": 0.897,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC",
+      "value": 0.983,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Balanced accuracy",
+      "value": 0.915,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "MCC",
+      "value": 0.843,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Accuracy",
+      "value": 0.937,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision",
+      "value": 0.971,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall",
+      "value": 0.932,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Specificity",
+      "value": 0.945,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1",
+      "value": 0.95,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC",
+      "value": 0.983,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Balanced accuracy",
+      "value": 0.939,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "MCC",
+      "value": 0.867,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, normals vs. HFrEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Accuracy",
+      "value": 0.669,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision",
+      "value": 0.418,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall",
+      "value": 0.749,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Specificity",
+      "value": 0.643,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1",
+      "value": 0.533,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC",
+      "value": 0.766,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Balanced accuracy",
+      "value": 0.696,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "MCC",
+      "value": 0.345,
+      "range": "0-1",
+      "dataset": "MUSIC",
+      "split": "cross_validation",
+      "split_detail": "average of 100 repeated nested cross-validation iterations, HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision (normal)",
+      "value": 0.84,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall (normal)",
+      "value": 0.88,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1 (normal)",
+      "value": 0.86,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC (normal)",
+      "value": 0.99,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision (HFrEF)",
+      "value": 0.85,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall (HFrEF)",
+      "value": 0.76,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1 (HFrEF)",
+      "value": 0.8,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC (HFrEF)",
+      "value": 0.87,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Precision (HFpEF)",
+      "value": 0.47,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average on 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "Recall (HFpEF)",
+      "value": 0.6,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average on 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "F1 (HFpEF)",
+      "value": 0.53,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average on 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    },
+    {
+      "name": "AUROC (HFpEF)",
+      "value": 0.79,
+      "range": "0-1",
+      "dataset": "MUSIC, PTBDB",
+      "split": "held_out",
+      "split_detail": "average on 3 held out sets, normal vs. HFrEF vs. HFpEF",
+      "higher_is_better": true,
+      "@type": "cvd:Metric"
+    }
+  ],
+  "limitations": {
+    "known_limitations": [
+      "Small training set size: 197 patients from two open access databases were used for training. Generalizability to other populations may be limited.",
+      "Recording device variability: The data from the two databases were acquired from different vendors and clinical sites. Signals were standardized to mitigate variations but the unwanted effects may remain.",
+      "Heart rhythm sensitivity: VCG recordings should be dominated by sinus rhythm and patients with ventricular tachycardia (VT), atrial fibrillation (AF), atrial flutter, bradycardia, prior implantable devices, pacemakers, and paroxysmal supraventricular tachyarrhythmia should be excluded.",
+      "Input format sensitivity: Data should be strictly in compliance with WFDB format and frequency should be at 500Hz or higher.",
+      "External validation: The model was validated only internally not in an external and independent dataset yet"
+    ],
+    "groups_with_lower_performance": [
+      "HFrEF vs. HFpEF"
+    ]
+  },
+  "governance": {
+    "regulations": [
+      {
+        "name": "",
+        "jurisdiction": "",
+        "assessment_type": ""
+      }
+    ],
+    "standards": [
+      {
+        "name": "",
+        "year": "",
+        "certifiable": false
+      }
+    ],
+    "codes_of_conduct": [
+      ""
+    ]
+  },
+  "task": {
+    "prediction_target": "Detection of normals and HF subtypes (HFrEF, HFpEF)",
+    "evaluation_protocol": "Internal validation; accuracy, precision, recall, specificity, F1, AUROC, balanced accruracy, Matthews Correlation Coefficient "
+  },
+  "deployment": {
+    "deployer": "Hospital cardiologist",
+    "ai_subject": "Adult patients undergoing ECG",
+    "automation_level": "human_in_the_loop",
+    "human_oversight": "The system makes a suggestion but the doctor decides. Humans check AI explainations, humans can override AI decisions",
+    "actors": [
+      {
+        "role": "Cardiologist",
+        "intended": true,
+        "active": true,
+        "informed": true,
+        "control": "opt_out"
+      }
+    ],
+    "risk_profile": {
+      "risks": [
+        {
+          "impact_area": "health_and_safety",
+          "likelihood": "low",
+          "severity": "high",
+          "residual_risk": "low"
+        }
+      ]
+    }
+  }
+}
