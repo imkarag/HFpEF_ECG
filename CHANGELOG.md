@@ -9,7 +9,8 @@ version corresponds to a GitHub release that is archived to Zenodo.
 - README.md:
     - added zenodo DOI
 - model-description.yaml:
-    - added zenodo DOI as identifier  
+    - added zenodo DOI as identifier
+- model-description.jsonld  
 ## [1.0.0] - 2026-12-08
 ### Added
 - First shareable version of this project
