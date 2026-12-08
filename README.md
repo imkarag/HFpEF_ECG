@@ -4,9 +4,9 @@
 
 A VCG-based machine learning model for Heart Failure classification in subjects with Sinus rhythm.
 
-This model performs multitask classification of normals vs HF subjects &ndash; HFpEF (EF ≥ 50%) and HFrEF (EF < 50%).
+This model performs multitask classification of normals vs HF subjects &ndash; HFpEF (EF ≥ 50%) and HFrEF (EF < 50%) &ndash; consisted of three binary classifiers (normal vs. HFpEF, normal vs. HFrEF, HFrEF vs. HFpEF).
 
-To develop this model, open access data were retrieved from Physionet: PTB Diagnostic ECG Database, MUSIC (Sudden Cardiac Death in Chronic Heart Failure)
+To develop this model, open access data were retrieved from Physionet: PTB Diagnostic ECG Database, MUSIC (Sudden Cardiac Death in Chronic Heart Failure).
 
 The model is intendent as a potential screening tool to identify individuals who may benefit from further echocardiographic and biomarker-based evaluation, rather than a standalone diagnostic test.
 
@@ -110,7 +110,7 @@ in the folder with these exact names. Do not change `input_dir`,
 ```
 `heart_failure_patients/` and `normal_patients` must be both present; otherwise the docker will not run successfully.
 `LVEF_info.csv` needs the columns `patient_id` and `label`, where `label` is the ejection fraction in percent (50 or above = HFpEF, below 50 = HFrEF).
-- List **only the heart failure patients**. Patients in `normal_patients/` are labeled "normal" automatically and do not need an entry.
+- List **only the heart failure patients**. Subjects in `normal_patients/` are labeled "normal" automatically and do not need an entry.
 - Heart failure patients missing from this file are left out of the results.
 
 ## Output
